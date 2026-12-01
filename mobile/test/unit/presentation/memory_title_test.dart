@@ -14,13 +14,18 @@ void main() {
   setUp(() async => context = await PresentationContext.create());
   tearDown(() async => await context.dispose());
 
-  Memory newMemory({required MemoryTypeEnum type, required int year, String? personName}) => Memory(
+  Memory newMemory({
+    required MemoryTypeEnum type,
+    required int year,
+    String? personName,
+    String? locationLabel,
+  }) => Memory(
     id: 'memory-1',
     createdAt: DateTime(2026),
     updatedAt: DateTime(2026),
     ownerId: 'user-1',
     type: type,
-    data: MemoryData(year: year, personName: personName),
+    data: MemoryData(year: year, personName: personName, locationLabel: locationLabel),
     isSaved: false,
     memoryAt: DateTime(2026),
     assets: [],
@@ -81,6 +86,64 @@ void main() {
       await tester.pumpTestWidget(context, titleOf(memory, asset: newAssetTakenIn(2015)));
 
       expect(find.text('3 years ago'), findsOneWidget);
+    });
+
+    testWidgets('returns name and years ago for a thenAndNow memory with a name', (tester) async {
+      final memory = newMemory(type: MemoryTypeEnum.thenAndNow, year: 2015, personName: 'Alice');
+      final yearsAgo = DateTime.now().year - 2015;
+
+      await tester.pumpTestWidget(context, titleOf(memory));
+
+      expect(find.text('Alice · $yearsAgo years ago'), findsOneWidget);
+    });
+
+    testWidgets('returns years ago for a thenAndNow memory without a name', (tester) async {
+      final memory = newMemory(type: MemoryTypeEnum.thenAndNow, year: 2015);
+      final yearsAgo = DateTime.now().year - 2015;
+
+      await tester.pumpTestWidget(context, titleOf(memory));
+
+      expect(find.text('$yearsAgo years ago'), findsOneWidget);
+    });
+
+    testWidgets('returns location and year for a trip memory', (tester) async {
+      final memory = newMemory(type: MemoryTypeEnum.trip, year: 2023, locationLabel: 'Ella, Sri Lanka');
+
+      await tester.pumpTestWidget(context, titleOf(memory));
+
+      expect(find.text('Ella, Sri Lanka (2023)'), findsOneWidget);
+    });
+
+    testWidgets('returns fallback for a trip memory without location', (tester) async {
+      final memory = newMemory(type: MemoryTypeEnum.trip, year: 2023);
+
+      await tester.pumpTestWidget(context, titleOf(memory));
+
+      expect(find.text('Trip 2023'), findsOneWidget);
+    });
+
+    testWidgets('returns best of year for a yearHighlight memory', (tester) async {
+      final memory = newMemory(type: MemoryTypeEnum.yearHighlight, year: 2022);
+
+      await tester.pumpTestWidget(context, titleOf(memory));
+
+      expect(find.text('Best of 2022'), findsOneWidget);
+    });
+
+    testWidgets('returns location year for a collage memory with location', (tester) async {
+      final memory = newMemory(type: MemoryTypeEnum.collage, year: 2021, locationLabel: 'Tokyo');
+
+      await tester.pumpTestWidget(context, titleOf(memory));
+
+      expect(find.text('Tokyo 2021'), findsOneWidget);
+    });
+
+    testWidgets('returns highlights year for a videoHighlight memory without location', (tester) async {
+      final memory = newMemory(type: MemoryTypeEnum.videoHighlight, year: 2020);
+
+      await tester.pumpTestWidget(context, titleOf(memory));
+
+      expect(find.text('Highlights 2020'), findsOneWidget);
     });
   });
 }

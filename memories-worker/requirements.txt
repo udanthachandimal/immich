@@ -7,3 +7,7 @@ psycopg2-binary==2.9.10
 apscheduler==3.10.4
 python-dotenv==1.0.1
 pydantic-settings==2.7.0
+
+# Test dependencies (not installed in production image)
+pytest>=8.0
+pytest-mock>=3.14

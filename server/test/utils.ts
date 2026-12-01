@@ -45,6 +45,7 @@ import { LoggingRepository } from 'src/repositories/logging.repository.js';
 import { MachineLearningRepository } from 'src/repositories/machine-learning.repository.js';
 import { MapRepository } from 'src/repositories/map.repository.js';
 import { MediaRepository } from 'src/repositories/media.repository.js';
+import { MemoryEnrichmentRepository } from 'src/repositories/memory-enrichment.repository.js';
 import { MemoryRepository } from 'src/repositories/memory.repository.js';
 import { MetadataRepository } from 'src/repositories/metadata.repository.js';
 import { MoveRepository } from 'src/repositories/move.repository.js';
@@ -262,6 +263,7 @@ export type ServiceOverrides = {
   machineLearning: MachineLearningRepository;
   map: MapRepository;
   media: MediaRepository;
+  memoryEnrichment: MemoryEnrichmentRepository;
   memory: MemoryRepository;
   metadata: MetadataRepository;
   move: MoveRepository;
@@ -349,6 +351,7 @@ export const getMocks = () => {
     machineLearning: automock(MachineLearningRepository, { args: [loggerMock], strict: false }),
     map: automock(MapRepository, { args: [undefined, undefined, { setContext: () => {} }] }),
     media: newMediaRepositoryMock(),
+    memoryEnrichment: automock(MemoryEnrichmentRepository),
     memory: automock(MemoryRepository),
     metadata: newMetadataRepositoryMock(),
     move: automock(MoveRepository, { strict: false }),
@@ -424,6 +427,7 @@ export const newTestService = <T extends BaseService>(
     overrides.machineLearning || (mocks.machineLearning as As<MachineLearningRepository>),
     overrides.map || (mocks.map as As<MapRepository>),
     overrides.media || (mocks.media as As<MediaRepository>),
+    overrides.memoryEnrichment || (mocks.memoryEnrichment as As<MemoryEnrichmentRepository>),
     overrides.memory || (mocks.memory as As<MemoryRepository>),
     overrides.metadata || (mocks.metadata as As<MetadataRepository>),
     overrides.move || (mocks.move as As<MoveRepository>),

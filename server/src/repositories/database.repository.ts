@@ -475,6 +475,10 @@ export class DatabaseRepository {
     return this.db.connection().execute(async (connection) => this.acquireTryLock(lock, connection));
   }
 
+  unlock(lock: DatabaseLock): Promise<void> {
+    return this.db.connection().execute(async (connection) => this.releaseLock(lock, connection));
+  }
+
   isBusy(lock: DatabaseLock): boolean {
     return this.asyncLock.isBusy(DatabaseLock[lock]);
   }
