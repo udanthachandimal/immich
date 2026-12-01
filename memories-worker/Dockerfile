@@ -1,9 +1,11 @@
-FROM python:3.12-slim
+FROM python:3.12-alpine
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apk add --no-cache \
     ffmpeg \
+    postgresql-libs \
     libpq-dev \
-    && rm -rf /var/lib/apt/lists/*
+    gcc \
+    musl-dev
 
 WORKDIR /app
 

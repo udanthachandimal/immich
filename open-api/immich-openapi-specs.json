@@ -23529,7 +23529,12 @@
         "description": "Memory type",
         "enum": [
           "on_this_day",
-          "birthday"
+          "birthday",
+          "then_and_now",
+          "trip",
+          "year_highlight",
+          "collage",
+          "video_highlight"
         ],
         "type": "string"
       },

@@ -8393,7 +8393,12 @@ export enum MemorySearchOrder {
 }
 export enum MemoryType {
     OnThisDay = "on_this_day",
-    Birthday = "birthday"
+    Birthday = "birthday",
+    ThenAndNow = "then_and_now",
+    Trip = "trip",
+    YearHighlight = "year_highlight",
+    Collage = "collage",
+    VideoHighlight = "video_highlight"
 }
 export enum PartnerDirection {
     SharedBy = "shared-by",

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { MemoryType } from '@immich/sdk';
   import { Icon, type CarouselImageItem } from '@immich/ui';
-  import { mdiCakeVariant, mdiHeart } from '@mdi/js';
+  import { mdiCakeVariant, mdiHeart, mdiMapMarker, mdiStarCircle, mdiAccountMultiple, mdiImageMultiple, mdiVideo } from '@mdi/js';
   import BirthdayConfetti from './BirthdayConfetti.svelte';
 
   type Props = {
@@ -14,6 +14,21 @@
   const { item, class: className = '' }: Props = $props();
 
   const isBirthday = $derived(item.type === MemoryType.Birthday);
+  const isThenAndNow = $derived(item.type === MemoryType.ThenAndNow);
+  const isTrip = $derived(item.type === MemoryType.Trip);
+  const isYearHighlight = $derived(item.type === MemoryType.YearHighlight);
+  const isCollage = $derived(item.type === MemoryType.Collage);
+  const isVideoHighlight = $derived(item.type === MemoryType.VideoHighlight);
+
+  const typeIcon = $derived(() => {
+    if (isBirthday) return null; // handled with custom birthday icon
+    if (isThenAndNow) return mdiAccountMultiple;
+    if (isTrip) return mdiMapMarker;
+    if (isYearHighlight) return mdiStarCircle;
+    if (isCollage) return mdiImageMultiple;
+    if (isVideoHighlight) return mdiVideo;
+    return null;
+  });
 
   let confettiCount = $state(0);
 
@@ -68,6 +83,9 @@
           {/if}
         {/key}
       </span>
+      <span class="min-w-0 wrap-break-word">{item.title}</span>
+    {:else if typeIcon()}
+      <Icon icon={typeIcon()!} size="1.25em" class="shrink-0 opacity-90" />
       <span class="min-w-0 wrap-break-word">{item.title}</span>
     {:else}
       {item.title}

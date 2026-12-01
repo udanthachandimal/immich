@@ -401,6 +401,42 @@ export const memoryLaneTitle = derived(t, ($t) => {
       return $t('birthday_memory_title', { values: { name: memory.data.personName } });
     }
 
+    if (memory.type === MemoryType.ThenAndNow) {
+      const name = (memory.data.personName as string | undefined) ?? $t('unknown');
+      const then = memory.data.thenYear as number | undefined;
+      const now = memory.data.nowYear as number | undefined;
+      return then && now ? `${name}: ${then} → ${now}` : name;
+    }
+
+    if (memory.type === MemoryType.Trip) {
+      const loc = (memory.data.locationLabel as string | undefined) ?? $t('unknown');
+      const year = memory.data.startYear as number | undefined;
+      return year ? `${loc} (${year})` : loc;
+    }
+
+    if (memory.type === MemoryType.YearHighlight) {
+      const year = memory.data.year as number | undefined;
+      return year ? $t('best_of_year', { values: { year } }) : $t('year_highlights');
+    }
+
+    if (memory.type === MemoryType.Collage) {
+      const loc = memory.data.locationLabel as string | undefined;
+      const year = memory.data.year as number | undefined;
+      if (loc) {
+        return loc;
+      }
+      return year ? `${year}` : $t('collage');
+    }
+
+    if (memory.type === MemoryType.VideoHighlight) {
+      const loc = memory.data.locationLabel as string | undefined;
+      const year = memory.data.year as number | undefined;
+      if (loc) {
+        return loc;
+      }
+      return year ? `${year}` : $t('highlight_video');
+    }
+
     return $t('unknown');
   };
 });
