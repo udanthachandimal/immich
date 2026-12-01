@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     video_transition_frames: int = 15
     video_crf: int = 23
 
+    # ntfy push notifications (optional — leave blank to disable)
+    ntfy_url: str = ''
+
     # Nightly scheduler (24h cron)
     schedule_hour: int = 2
     schedule_minute: int = 30

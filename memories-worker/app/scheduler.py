@@ -4,7 +4,7 @@ import os
 import uuid
 from datetime import datetime, timezone
 
-from app import collage, db, immich_client, quality, video
+from app import collage, db, immich_client, notify, quality, video
 from app.config import settings
 from app.titles import generate_title
 
@@ -146,4 +146,8 @@ def run_all() -> None:
         run_video_generation()
     except Exception as exc:
         logger.error('Video generation run failed: %s', exc)
+    try:
+        notify.run_memory_notification()
+    except Exception as exc:
+        logger.error('ntfy notification run failed: %s', exc)
     logger.info('=== Memories worker nightly run complete ===')

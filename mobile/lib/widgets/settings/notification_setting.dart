@@ -5,6 +5,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:immich_mobile/extensions/build_context_extensions.dart';
 import 'package:immich_mobile/generated/translations.g.dart';
 import 'package:immich_mobile/providers/permission.provider.dart';
+import 'package:immich_mobile/widgets/settings/ntfy_settings.dart';
 import 'package:immich_ui/immich_ui.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -60,6 +61,18 @@ class NotificationSetting extends HookConsumerWidget {
           buttonText: context.t.notification_enabled_list_tile_open_button,
           onButtonTap: () => openAppSettings(),
         ),
+      SettingsActionTile(
+        title: 'Memories push notifications',
+        subtitle: 'Configure ntfy push alerts when new memories are ready',
+        onActionTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => Scaffold(
+              appBar: AppBar(title: const Text('Memories notifications')),
+              body: const NtfyMemorySettings(),
+            ),
+          ),
+        ),
+      ),
     ];
 
     return SettingsSubPageScaffold(settings: notificationSettings);

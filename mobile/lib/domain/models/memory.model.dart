@@ -10,20 +10,29 @@ enum MemoryTypeEnum {
   // do not change this order!
   onThisDay,
   birthday,
+  thenAndNow,
+  trip,
+  yearHighlight,
+  collage,
+  videoHighlight,
 }
 
 @Freezed(fromJson: false, toJson: false)
 abstract class MemoryData with _$MemoryData {
   const MemoryData._();
 
-  const factory MemoryData({required int year, String? personName}) = _MemoryData;
+  const factory MemoryData({required int year, String? personName, String? locationLabel}) = _MemoryData;
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{'year': year, 'personName': ?personName};
+    return <String, dynamic>{'year': year, 'personName': ?personName, 'locationLabel': ?locationLabel};
   }
 
   factory MemoryData.fromMap(Map<String, dynamic> map) {
-    return MemoryData(year: map['year'] as int, personName: map['personName'] as String?);
+    return MemoryData(
+      year: map['year'] as int,
+      personName: map['personName'] as String?,
+      locationLabel: map['locationLabel'] as String?,
+    );
   }
 
   @visibleForTesting

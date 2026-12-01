@@ -953,6 +953,11 @@ extension on MemoryType {
   MemoryTypeEnum toMemoryType() => switch (this) {
     MemoryType.onThisDay => MemoryTypeEnum.onThisDay,
     MemoryType.birthday => MemoryTypeEnum.birthday,
+    MemoryType.thenAndNow => MemoryTypeEnum.thenAndNow,
+    MemoryType.trip => MemoryTypeEnum.trip,
+    MemoryType.yearHighlight => MemoryTypeEnum.yearHighlight,
+    MemoryType.collage => MemoryTypeEnum.collage,
+    MemoryType.videoHighlight => MemoryTypeEnum.videoHighlight,
   };
 }
 
