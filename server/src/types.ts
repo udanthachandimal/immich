@@ -406,6 +406,14 @@ export type JobItem =
   // Memories
   | { name: JobName.MemoryCleanup; data?: IBaseJob }
   | { name: JobName.MemoryGenerate; data?: IBaseJob }
+  | { name: JobName.MemoryEnrichThenAndNow; data?: IBaseJob }
+  | { name: JobName.MemoryEnrichTrip; data?: IBaseJob }
+  | { name: JobName.MemoryEnrichYearHighlight; data?: IBaseJob }
+  | { name: JobName.MemorySendNotification; data: IEntityJob }
+
+  // Quality scoring
+  | { name: JobName.AssetScoreQualityQueueAll; data?: IBaseJob }
+  | { name: JobName.AssetScoreQuality; data: IEntityJob }
 
   // Filesystem
   | { name: JobName.FileDelete; data: IDeleteFilesJob }
@@ -534,10 +542,20 @@ export type StorageAsset = {
 
 export type OnThisDayData = { year: number };
 export type BirthdayData = { personId: string; personName: string; year: number };
+export type ThenAndNowData = { personId: string; personName: string; thenYear: number; nowYear: number };
+export type TripData = { locationLabel: string; city?: string; country?: string; startYear: number; endYear: number };
+export type YearHighlightData = { year: number };
+export type CollageData = { year?: number; locationLabel?: string };
+export type VideoHighlightData = { year?: number; locationLabel?: string; durationSeconds: number };
 
 export interface MemoryData {
   [MemoryType.OnThisDay]: OnThisDayData;
   [MemoryType.Birthday]: BirthdayData;
+  [MemoryType.ThenAndNow]: ThenAndNowData;
+  [MemoryType.Trip]: TripData;
+  [MemoryType.YearHighlight]: YearHighlightData;
+  [MemoryType.Collage]: CollageData;
+  [MemoryType.VideoHighlight]: VideoHighlightData;
 }
 
 export type VersionCheckMetadata = { checkedAt: string; releaseVersion: string };
@@ -547,6 +565,12 @@ export type MaintenanceModeState =
 export type MemoriesState = {
   /** memories have already been created through this date */
   lastOnThisDayDate: string;
+  /** ISO date of last Then&Now enrichment run */
+  lastThenAndNowDate?: string;
+  /** ISO date of last trip enrichment run */
+  lastTripEnrichDate?: string;
+  /** ISO date of last year highlight enrichment run */
+  lastYearHighlightDate?: string;
 };
 export type MediaLocation = { location: string };
 

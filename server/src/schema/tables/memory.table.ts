@@ -13,6 +13,7 @@ import {
 import { UpdateIdColumn, UpdatedAtTrigger } from 'src/decorators.js';
 import { MemoryType } from 'src/enum.js';
 import { memory_delete_audit } from 'src/schema/functions.js';
+import { AssetTable } from 'src/schema/tables/asset.table.js';
 import { UserTable } from 'src/schema/tables/user.table.js';
 
 @Table('memory')
@@ -65,4 +66,8 @@ export class MemoryTable {
 
   @UpdateIdColumn({ index: true })
   updateId!: Generated<string>;
+
+  /** FK to the generated collage/video asset for Collage and VideoHighlight memory types */
+  @ForeignKeyColumn(() => AssetTable, { nullable: true, onDelete: 'SET NULL', onUpdate: 'CASCADE' })
+  generatedAssetId!: string | null;
 }

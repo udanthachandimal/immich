@@ -92,6 +92,21 @@ export enum MemoryType {
 
   /** pictures of a person, shown leading up to their birthday */
   Birthday = 'birthday',
+
+  /** side-by-side comparison of a person across years */
+  ThenAndNow = 'then_and_now',
+
+  /** photos grouped by a geographic trip */
+  Trip = 'trip',
+
+  /** best photos from a past year */
+  YearHighlight = 'year_highlight',
+
+  /** auto-generated collage image (references a generated asset) */
+  Collage = 'collage',
+
+  /** auto-generated highlight video (references a generated asset) */
+  VideoHighlight = 'video_highlight',
 }
 
 export const MemoryTypeSchema = z.enum(MemoryType).describe('Memory type').meta({ id: 'MemoryType' });
@@ -913,6 +928,13 @@ export enum JobName {
 
   MemoryCleanup = 'MemoryCleanup',
   MemoryGenerate = 'MemoryGenerate',
+  MemoryEnrichThenAndNow = 'MemoryEnrichThenAndNow',
+  MemoryEnrichTrip = 'MemoryEnrichTrip',
+  MemoryEnrichYearHighlight = 'MemoryEnrichYearHighlight',
+  MemorySendNotification = 'MemorySendNotification',
+
+  AssetScoreQuality = 'AssetScoreQuality',
+  AssetScoreQualityQueueAll = 'AssetScoreQualityQueueAll',
 
   NotificationsCleanup = 'NotificationsCleanup',
 
@@ -1015,6 +1037,7 @@ export enum DatabaseLock {
   BackupDatabase = 42,
   MaintenanceOperation = 621,
   MemoryCreation = 777,
+  MemoryEnrichment = 778,
   IntegrityCheck = 67,
   VersionCheck = 800,
   HlsSessionCleanup = 850,

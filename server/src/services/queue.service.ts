@@ -281,7 +281,12 @@ export class QueueService extends BaseService {
     }
 
     if (config.nightlyTasks.generateMemories) {
-      jobs.push({ name: JobName.MemoryGenerate });
+      jobs.push(
+        { name: JobName.MemoryGenerate },
+        { name: JobName.MemoryEnrichThenAndNow },
+        { name: JobName.MemoryEnrichTrip },
+        { name: JobName.MemoryEnrichYearHighlight },
+      );
     }
 
     if (config.nightlyTasks.syncQuotaUsage) {

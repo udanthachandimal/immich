@@ -397,6 +397,11 @@ export class PersonService extends BaseService {
       return JobStatus.Skipped;
     }
 
+    // Skip ML pipeline for system-generated assets (collages, highlight videos)
+    if (asset.isSystemGenerated) {
+      return JobStatus.Skipped;
+    }
+
     const { imageHeight, imageWidth, faces } = await this.machineLearningRepository.detectFaces(
       previewFile.path,
       machineLearning.facialRecognition,

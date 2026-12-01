@@ -100,6 +100,11 @@ export class SmartInfoService extends BaseService {
       return JobStatus.Skipped;
     }
 
+    // Skip CLIP encoding for system-generated assets (collages, highlight videos)
+    if (asset.isSystemGenerated) {
+      return JobStatus.Skipped;
+    }
+
     const embedding = await this.machineLearningRepository.encodeImage(asset.files[0].path, machineLearning.clip);
 
     if (this.databaseRepository.isBusy(DatabaseLock.CLIPDimSize)) {
