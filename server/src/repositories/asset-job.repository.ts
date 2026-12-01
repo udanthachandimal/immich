@@ -229,6 +229,20 @@ export class AssetJobRepository {
       .executeTakeFirst();
   }
 
+  @GenerateSql({ params: [true] })
+  getForAssetQualityScoring(force?: boolean) {
+    return this.db
+      .selectFrom('asset')
+      .leftJoin('asset_quality', 'asset_quality.assetId', 'asset.id')
+      .select(['asset.id'])
+      .where('asset.visibility', '=', AssetVisibility.Timeline)
+      .where('asset.deletedAt', 'is', null)
+      .where('asset.isSystemGenerated', '=', false)
+      .where('asset.type', '=', AssetType.Image)
+      .$if(!force, (qb) => qb.where('asset_quality.assetId', 'is', null))
+      .execute();
+  }
+
   @GenerateSql({ params: [DummyValue.UUID] })
   getForDetectFacesJob(id: string) {
     return this.db

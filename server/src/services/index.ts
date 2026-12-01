@@ -20,6 +20,8 @@ import { LibraryService } from 'src/services/library.service.js';
 import { MaintenanceService } from 'src/services/maintenance.service.js';
 import { MapService } from 'src/services/map.service.js';
 import { MediaService } from 'src/services/media.service.js';
+import { AssetQualityService } from 'src/services/asset-quality.service.js';
+import { MemoryEnrichmentService } from 'src/services/memory-enrichment.service.js';
 import { MemoryService } from 'src/services/memory.service.js';
 import { MetadataService } from 'src/services/metadata.service.js';
 import { NotificationAdminService } from 'src/services/notification-admin.service.js';
@@ -74,6 +76,8 @@ export const services = [
   MaintenanceService,
   MapService,
   MediaService,
+  AssetQualityService,
+  MemoryEnrichmentService,
   MemoryService,
   MetadataService,
   NotificationService,

@@ -24,6 +24,7 @@ import { LoggingRepository } from 'src/repositories/logging.repository.js';
 import { MachineLearningRepository } from 'src/repositories/machine-learning.repository.js';
 import { MapRepository } from 'src/repositories/map.repository.js';
 import { MediaRepository } from 'src/repositories/media.repository.js';
+import { MemoryEnrichmentRepository } from 'src/repositories/memory-enrichment.repository.js';
 import { MemoryRepository } from 'src/repositories/memory.repository.js';
 import { MetadataRepository } from 'src/repositories/metadata.repository.js';
 import { MoveRepository } from 'src/repositories/move.repository.js';
@@ -81,6 +82,7 @@ export const repositories = [
   MachineLearningRepository,
   MapRepository,
   MediaRepository,
+  MemoryEnrichmentRepository,
   MemoryRepository,
   MetadataRepository,
   MoveRepository,
